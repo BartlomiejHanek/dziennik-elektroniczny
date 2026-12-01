@@ -30,3 +30,14 @@ export const authApi = {
   }),
   logout: () => request('/api/auth/logout', { method: 'POST' }),
 };
+
+export const accountApi = {
+  updateProfile: (details) => request('/api/auth/profile', {
+    method: 'PATCH',
+    body: JSON.stringify(details),
+  }),
+  changePassword: (details) => request('/api/auth/password', {
+    method: 'PATCH',
+    body: JSON.stringify(details),
+  }),
+};

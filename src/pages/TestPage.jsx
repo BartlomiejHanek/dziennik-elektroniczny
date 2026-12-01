@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
+import { Link } from 'react-router';
 import { useAuth } from '../context/AuthContext.jsx';
 
 function ProfileRow({ label, value, mono = false }) {
@@ -48,6 +49,10 @@ export default function TestPage() {
         <ProfileRow label="Id konta" value={user.id} mono />
         <ProfileRow label="Utworzono" value={createdAt} />
       </dl>
+
+      <Link to="/konto" className="mb-3 block w-full rounded-[11px] bg-violet px-4 py-3 text-center text-[12px] font-bold text-white transition hover:bg-[#5c40d4]">
+        Ustawienia konta
+      </Link>
 
       {message && <p role="alert" className="mb-4 rounded-lg border border-[#f0cbd0] bg-[#fff6f7] px-3 py-2.5 text-[11px] text-[#a54855]">{message}</p>}
       <button type="button" disabled={pending} onClick={handleLogout} className="w-full rounded-[11px] border border-[#e7e8ef] px-4 py-3 text-[12px] font-bold text-[#4f536a] transition hover:border-violet hover:text-violet disabled:opacity-60">
