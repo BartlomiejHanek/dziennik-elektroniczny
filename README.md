@@ -35,10 +35,6 @@ Udana rejestracja lub logowanie ustawia sesyjne ciasteczko `HttpOnly`. Żądania
 
 Trasy `/test` i `/konto` wymagają aktywnej sesji. Frontend sprawdza sesję i przekierowuje niezalogowanego użytkownika do `/login`; backend osobno weryfikuje ciasteczko dla odczytu danych, edycji profilu i zmiany hasła. Po wylogowaniu sesja jest usuwana, a użytkownik wraca do logowania.
 
-## Etap IV — testy ręczne
-
-Instrukcja dwóch funkcji i czterech testów ręcznych znajduje się w [docs/etap-iv.md](docs/etap-iv.md). Wyniki rzeczywiste i wymagane zrzuty ekranu należy uzupełnić po uruchomieniu aplikacji z testową bazą MongoDB.
-
 ## Zabezpieczenia
 
 - Hasło jest haszowane przez bcrypt przed zapisem; pole hasła w MongoDB zawiera wyłącznie hash.
