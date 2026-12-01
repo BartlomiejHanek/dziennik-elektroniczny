@@ -2,7 +2,7 @@
 
 ## Aktualny zakres
 
-Responsywny ekran startowy z osobnymi podstronami `/login`, `/register` i `/test`. Po poprawnym logowaniu lub rejestracji użytkownik trafia na stronę testową z danymi swojego konta oraz możliwością wylogowania. Dodatkowe moduły dziennika nie są jeszcze częścią projektu.
+Responsywny ekran startowy z podstronami `/login`, `/register`, `/test` i chronionymi ustawieniami konta `/konto`. Zalogowany użytkownik może edytować profil i zmienić hasło po podaniu obecnego. Dodatkowe moduły dziennika (oceny, frekwencja i ogłoszenia) nie są jeszcze częścią projektu.
 
 ## Technologie
 
@@ -26,12 +26,18 @@ W trybie produkcyjnym `npm run build` przygotowuje frontend, a `npm start` uruch
 - `POST /api/auth/login` — weryfikuje e-mail i hasło.
 - `POST /api/auth/logout` — kończy sesję.
 - `GET /api/auth/me` — zwraca konto dla aktywnej sesji.
+- `PATCH /api/auth/profile` — aktualizuje imię i nazwisko oraz e-mail zalogowanego użytkownika; sprawdza poprawność danych i unikalność e-maila.
+- `PATCH /api/auth/password` — zmienia hasło po weryfikacji obecnego hasła, a nowego nie zapisuje, jeśli reguły bezpieczeństwa nie są spełnione.
 
 Udana rejestracja lub logowanie ustawia sesyjne ciasteczko `HttpOnly`. Żądania do endpointów są ograniczane do 10 prób na adres IP w ciągu 15 minut.
 
 ## Ochrona podstrony testowej
 
-Trasa `/test` wymaga aktywnej sesji. Frontend sprawdza sesję i przekierowuje niezalogowanego użytkownika do `/login`; backend osobno weryfikuje ciasteczko i zwraca dane tylko przez chroniony endpoint `GET /api/auth/me`. Po wylogowaniu sesja jest usuwana, a użytkownik wraca do logowania.
+Trasy `/test` i `/konto` wymagają aktywnej sesji. Frontend sprawdza sesję i przekierowuje niezalogowanego użytkownika do `/login`; backend osobno weryfikuje ciasteczko dla odczytu danych, edycji profilu i zmiany hasła. Po wylogowaniu sesja jest usuwana, a użytkownik wraca do logowania.
+
+## Etap IV — testy ręczne
+
+Instrukcja dwóch funkcji i czterech testów ręcznych znajduje się w [docs/etap-iv.md](docs/etap-iv.md). Wyniki rzeczywiste i wymagane zrzuty ekranu należy uzupełnić po uruchomieniu aplikacji z testową bazą MongoDB.
 
 ## Zabezpieczenia
 
